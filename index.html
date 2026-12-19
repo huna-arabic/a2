@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار نهاية المستوى A2 · هنا العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400..800&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+<style>
+:root { --navy:#0B3350; --navy2:#12466B; --gold:#D9A441; --paper:#F7F4EC; --ink:#14212E; --muted:#5A6673; --ok:#1F7A55; --bad:#A33B2B; --line:#DED6C4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Noto Naskh Arabic', Tahoma, serif; background:var(--paper); color:var(--ink); font-size:19px; line-height:1.8; }
+h1,h2,h3,.kufi { font-family:'Noto Kufi Arabic', Tahoma, sans-serif; line-height:1.5; }
+header { background:var(--navy); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:5; }
+header img { height:46px; }
+header .t { font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; font-size:17px; }
+header .t small { display:block; font-weight:400; font-size:13px; color:#C9D8E4; }
+.progress { height:6px; background:#0A2840; }
+.progress div { height:100%; background:var(--gold); width:0; transition:width .4s; }
+main { max-width:860px; margin:0 auto; padding:22px 16px 120px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:16px 0; }
+.sec-title { display:flex; align-items:center; gap:12px; margin:8px 0 4px; }
+.sec-title h2 { margin:0; font-size:26px; color:var(--navy); }
+.badge { font-family:'Noto Kufi Arabic',sans-serif; font-size:13px; background:var(--gold); color:var(--ink); border-radius:20px; padding:2px 12px; }
+.lvl { font-family:'Noto Kufi Arabic',sans-serif; font-size:12px; background:#E6EEF4; color:var(--navy); border-radius:20px; padding:1px 10px; margin-inline-start:8px; }
+.intro { color:var(--muted); }
+h3 { font-size:19px; color:var(--navy); margin:0 0 8px; }
+.q { margin:16px 0 6px; font-weight:700; }
+.opts { display:flex; flex-direction:column; gap:8px; }
+.opt { display:flex; align-items:center; gap:10px; border:2px solid var(--line); border-radius:12px; padding:8px 14px; cursor:pointer; background:#FCFBF8; }
+.opt:hover { border-color:#B9C9D6; }
+.opt input { width:20px; height:20px; accent-color:var(--navy); }
+.opt.sel { border-color:var(--navy); background:#EEF3F7; }
+.tf { flex-direction:row; }
+.tf .opt { flex:1; justify-content:center; }
+.passage { white-space:pre-line; background:#FBF8F1; border-right:6px solid var(--gold); border-radius:10px; padding:14px 18px; font-size:20px; line-height:2; }
+.readtext { font-size:24px; line-height:2.2; background:#FBF8F1; border-radius:10px; padding:14px 18px; }
+button { font-family:'Noto Kufi Arabic',sans-serif; font-size:16px; border:none; border-radius:12px; padding:11px 22px; cursor:pointer; }
+.btn { background:var(--navy); color:#fff; }
+.btn:disabled { background:#9AA7B2; cursor:not-allowed; }
+.btn2 { background:#E6EEF4; color:var(--navy); }
+.play { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.play button { background:var(--gold); color:var(--ink); font-weight:700; }
+.play .left { color:var(--muted); font-size:15px; }
+.rec { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.recbtn { background:var(--bad); color:#fff; font-weight:700; }
+.recbtn.on { animation:pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity:.65; } }
+.timer { font-family:'Noto Kufi Arabic',sans-serif; font-size:20px; color:var(--navy); min-width:70px; }
+.transcript { margin-top:10px; background:#F2F6F9; border-radius:10px; padding:10px 14px; min-height:48px; color:var(--ink); }
+.transcript .partial { color:var(--muted); }
+.status { font-size:15px; color:var(--muted); }
+.status.ok { color:var(--ok); } .status.bad { color:var(--bad); }
+textarea { width:100%; min-height:180px; font-family:'Noto Naskh Arabic',serif; font-size:19px; line-height:1.9; border:2px solid var(--line); border-radius:12px; padding:12px; }
+.wc { font-size:15px; color:var(--muted); }
+input[type=text], input[type=tel], select { width:100%; font-family:inherit; font-size:18px; border:2px solid var(--line); border-radius:12px; padding:9px 12px; background:#fff; }
+label.f { display:block; margin:12px 0 4px; font-weight:700; }
+.nav { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:12px 16px; display:flex; justify-content:space-between; gap:10px; z-index:5; }
+.nav .mid { color:var(--muted); font-size:15px; align-self:center; }
+.criteria { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+.criteria div { background:#F2F6F9; border-radius:10px; padding:8px 12px; font-size:15px; }
+.criteria b { color:var(--navy); font-family:'Noto Kufi Arabic',sans-serif; }
+.score-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.score-grid div { background:#F2F6F9; border-radius:12px; padding:12px; text-align:center; }
+.score-grid b { display:block; font-size:28px; color:var(--navy); font-family:'Noto Kufi Arabic',sans-serif; }
+.warn { background:#FFF4E0; border:1px solid #F0D29A; border-radius:12px; padding:10px 14px; }
+.hidden { display:none !important; }
+@media (max-width:520px) { header img { height:32px; } header .t { font-size:14px; } body { font-size:18px; } .sec-title h2 { font-size:22px; } }
+.choice-row { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 10px; }
+.choice-row .opt { flex:1; min-width:200px; }
+ul.qs { margin:6px 0; padding-right:22px; }
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="HUNA ARABIC">
+<div class="t">اختبار نهاية المستوى A2<small>هنا العربية · الجزء الثاني</small></div>
+</header>
+<div class="progress"><div id="bar"></div></div>
+<main id="app"></main>
+<div class="nav hidden" id="nav">
+<button class="btn2" id="prev">السابق</button>
+<span class="mid" id="navinfo"></span>
+<button class="btn" id="next">التالي</button>
+</div>
+
+<script src="exam.js"></script>
+<script>
+// ===== إعداد: ضع هنا رابط Apps Script بعد النشر =====
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKs1Z2N1rfM8-kCllOTVivP3Ip5EAPct7eLiaawharUNIoOu-ZGJiv0TaSB2Dnt1TE/exec";
+// =====================================================
+
+const E = window.EXAM;
+const KEY = "huna_a2_exam_v1";
+let S = JSON.parse(localStorage.getItem(KEY) || "null") || {
+  sid: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+  student: {}, answers: {}, plays: {}, writing: {}, speaking: {}, page: 0, startedAt: null, submitted: false
+};
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+// الصفحات: البداية، ثم قسم لكل صفحة، ثم المراجعة والإرسال
+const PAGES = ["start", ...E.sections.map(s => s.id), "review"];
+const app = document.getElementById("app");
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const c of kids) if (c != null) n.append(c);
+  return n;
+};
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const words = t => (t.trim().match(/\S+/g) || []).length;
+
+function setBar() {
+  document.getElementById("bar").style.width = (S.page / (PAGES.length - 1) * 100) + "%";
+}
+
+function render() {
+  stopAll();
+  app.innerHTML = ""; setBar(); window.scrollTo(0, 0);
+  const p = PAGES[S.page];
+  const nav = document.getElementById("nav");
+  if (S.submitted) return renderDone(S.result);
+  if (p === "start") { nav.classList.add("hidden"); return renderStart(); }
+  nav.classList.remove("hidden");
+  document.getElementById("prev").disabled = S.page <= 1;
+  document.getElementById("navinfo").textContent = p === "review" ? "المراجعة والإرسال" : "القسم " + ar(S.page) + " من " + ar(E.sections.length);
+  document.getElementById("next").textContent = p === "review" ? "" : "التالي";
+  document.getElementById("next").classList.toggle("hidden", p === "review");
+  if (p === "review") return renderReview();
+  renderSection(E.sections.find(s => s.id === p));
+}
+
+function renderStart() {
+  const c = el("div", { class: "card" },
+    el("h2", { class: "kufi", text: "مرحبًا بك في اختبار نهاية المستوى A2", style: "color:#0B3350;margin-top:0" }),
+    el("p", { text: "يقيس هذا الاختبار خمس مهارات: الاستماع، والقراءة، والقواعد والتراكيب، والكتابة، والمحادثة. الأسئلة تبدأ سهلة ثم تصعب قليلًا. مدة الاختبار نحو ٧٠ دقيقة." }),
+    el("div", { class: "warn" },
+      el("b", { text: "قبل أن تبدأ: " }),
+      "استعمل سمّاعات، وتأكّد من الإنترنت ومن الميكروفون. الأفضل أن تستعمل متصفّح Chrome أو Edge. إجاباتك تُحفظ تلقائيًا على جهازك، فإذا أغلقت الصفحة بالخطأ افتحها مرّة أخرى من الجهاز نفسه."),
+    el("label", { class: "f", text: "الاسم الكامل" }),
+    el("input", { type: "text", id: "nm", value: S.student.name || "" }),
+    el("label", { class: "f", text: "رقم الهاتف أو البريد الإلكتروني" }),
+    el("input", { type: "text", id: "ct", value: S.student.contact || "" }),
+    el("label", { class: "f", text: "المجموعة" }),
+    el("input", { type: "text", id: "gr", value: S.student.group || "" }),
+    el("p", { class: "status", text: "يُحفَظ صوتك وإجاباتك ليقرأها معلّمك فقط، من أجل التصحيح والتقرير." }),
+    el("div", { style: "margin-top:14px" }, el("button", { class: "btn", id: "go", text: "ابدأ الاختبار", onclick: () => {
+      const name = document.getElementById("nm").value.trim();
+      if (name.split(/\s+/).length < 2) { alert("اكتب اسمك الكامل (الاسم واسم الأب على الأقل)."); return; }
+      S.student = { name, contact: document.getElementById("ct").value.trim(), group: document.getElementById("gr").value.trim() };
+      S.startedAt = S.startedAt || new Date().toISOString(); S.page = 1; save(); render();
+    } }))
+  );
+  app.append(c);
+}
+
+function sectionHead(sec) {
+  return el("div", {},
+    el("div", { class: "sec-title" }, el("h2", { text: sec.name }), el("span", { class: "badge", text: ar(sec.points) + " درجة · " + ar(sec.minutes) + " دقيقة تقريبًا" })),
+    el("p", { class: "intro", text: sec.intro }));
+}
+
+function renderSection(sec) {
+  app.append(sectionHead(sec));
+  if (sec.criteria) app.append(el("div", { class: "card" }, el("h3", { text: "كيف تُقيَّم محادثتك؟" }), el("div", { class: "criteria" }, ...sec.criteria.map(([a, b]) => el("div", {}, el("b", { text: a + ": " }), b)))));
+  for (const part of sec.parts) {
+    const card = el("div", { class: "card" }, el("h3", {}, part.title, part.level ? el("span", { class: "lvl", text: part.level }) : null));
+    if (part.audio) card.append(audioPlayer(part));
+    if (part.text) card.append(el("div", { class: "passage", text: part.text }));
+    if (part.items) for (const it of part.items) card.append(itemView(it));
+    if (sec.id === "writing") card.append(writingView(part));
+    if (sec.id === "speaking") card.append(speakingView(part));
+    app.append(card);
+  }
+}
+
+function itemView(it) {
+  const wrap = el("div", {}, el("div", { class: "q" }, it.q, it.level ? el("span", { class: "lvl", text: it.level }) : null));
+  const opts = it.type === "tf" ? ["صحيح", "خطأ"] : it.options;
+  const box = el("div", { class: "opts" + (it.type === "tf" ? " tf" : "") });
+  opts.forEach((o, i) => {
+    const val = it.type === "tf" ? (i === 0) : i;
+    const inp = el("input", { type: "radio", name: it.id });
+    if (S.answers[it.id] === val) inp.checked = true;
+    const lab = el("label", { class: "opt" + (inp.checked ? " sel" : "") }, inp, el("span", { text: o }));
+    inp.addEventListener("change", () => { S.answers[it.id] = val; save(); box.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); lab.classList.add("sel"); });
+    box.append(lab);
+  });
+  wrap.append(box); return wrap;
+}
+
+// ===== الاستماع =====
+let currentAudio = null;
+function audioPlayer(part) {
+  const used = S.plays[part.id] || 0;
+  const left = el("span", { class: "left" });
+  const btn = el("button", { text: "▶ استمع" });
+  const upd = () => { const u = S.plays[part.id] || 0; left.textContent = "مرات الاستماع المتبقية: " + ar(part.plays - u); btn.disabled = u >= part.plays; };
+  btn.addEventListener("click", () => {
+    if ((S.plays[part.id] || 0) >= part.plays) return;
+    stopAll();
+    const a = new Audio(part.audio); currentAudio = a;
+    btn.disabled = true; btn.textContent = "… يُشغَّل الآن";
+    const done = () => { btn.textContent = "▶ استمع"; upd(); currentAudio = null; };
+    a.addEventListener("playing", () => { if (!a._counted) { a._counted = true; S.plays[part.id] = (S.plays[part.id] || 0) + 1; save(); } }, { once: true });
+    a.addEventListener("ended", done);
+    a.addEventListener("pause", done);
+    a.addEventListener("error", () => { done(); alert("تعذّر تشغيل الصوت. تأكّد من الإنترنت ثم حاول مرّة أخرى."); });
+    a.play().catch(() => done());
+  });
+  upd();
+  return el("div", { class: "play" }, btn, left);
+}
+function stopAll() { if (currentAudio) { currentAudio.pause(); currentAudio = null; } if (recState.active) stopRec(); }
+
+// ===== الكتابة =====
+function writingView(part) {
+  const w = S.writing[part.id] || { text: "", topic: null };
+  const box = el("div", {}, el("p", { text: part.prompt }));
+  if (part.choices) {
+    const row = el("div", { class: "choice-row" });
+    part.choices.forEach((ch, i) => {
+      const inp = el("input", { type: "radio", name: part.id + "_topic" }); if (w.topic === i) inp.checked = true;
+      const lab = el("label", { class: "opt" + (inp.checked ? " sel" : "") }, inp, el("span", { text: ch }));
+      inp.addEventListener("change", () => { w.topic = i; S.writing[part.id] = w; save(); row.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); lab.classList.add("sel"); });
+      row.append(lab);
+    });
+    box.append(row);
+  }
+  const ta = el("textarea", { placeholder: "اكتب هنا…" }); ta.value = w.text;
+  const wc = el("div", { class: "wc" });
+  const upd = () => { const n = words(ta.value); wc.textContent = "عدد الكلمات: " + ar(n) + " (المطلوب " + ar(part.minWords) + "–" + ar(part.maxWords - (part.maxWords > 100 ? 20 : 10)) + ")"; wc.style.color = n < part.minWords ? "#A33B2B" : "#1F7A55"; };
+  ta.addEventListener("input", () => { w.text = ta.value; S.writing[part.id] = w; save(); upd(); });
+  ta.addEventListener("paste", e => { e.preventDefault(); alert("اللصق غير مسموح في هذا الاختبار. اكتب بنفسك."); });
+  upd(); box.append(ta, wc); return box;
+}
+
+// ===== المحادثة =====
+const recState = { active: false };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function speakingView(part) {
+  const sp = S.speaking[part.id] || { attempts: 0, transcript: "", fileUrl: null, seconds: 0, topic: null };
+  const box = el("div", {}, el("p", { text: part.prompt }));
+  if (part.readText) box.append(el("div", { class: "readtext", text: part.readText }));
+  if (part.questions) box.append(el("ul", { class: "qs" }, ...part.questions.map(q => el("li", { text: q }))));
+  if (part.choices) {
+    const row = el("div", { class: "choice-row" });
+    part.choices.forEach((ch, i) => {
+      const inp = el("input", { type: "radio", name: part.id + "_topic" }); if (sp.topic === i) inp.checked = true;
+      const lab = el("label", { class: "opt" + (inp.checked ? " sel" : "") }, inp, el("span", { text: ch }));
+      inp.addEventListener("change", () => { sp.topic = i; S.speaking[part.id] = sp; save(); row.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); lab.classList.add("sel"); });
+      row.append(lab);
+    });
+    box.append(row);
+  }
+  const btn = el("button", { class: "recbtn", text: "● سجّل" });
+  const timer = el("span", { class: "timer", text: "٠:٠٠" });
+  const status = el("span", { class: "status" });
+  const tr = el("div", { class: "transcript" });
+  const finalSpan = el("span", { text: sp.transcript }); const partialSpan = el("span", { class: "partial" });
+  tr.append(finalSpan, " ", partialSpan);
+  const maxAtt = 2;
+  const showStatus = () => {
+    if (sp.fileUrl) { status.textContent = "✓ حُفظ التسجيل (المحاولة " + ar(sp.attempts) + " من " + ar(maxAtt) + ")"; status.className = "status ok"; }
+    else if (sp.attempts) { status.textContent = "التسجيل لم يُرفع بعد"; status.className = "status bad"; }
+    else status.textContent = "لكَ محاولتان. الحدّ الأقصى " + ar(Math.round(part.maxSeconds / 60 * 10) / 10) + " دقيقة.";
+    btn.disabled = sp.attempts >= maxAtt && !recState.active;
+  };
+  btn.addEventListener("click", async () => {
+    if (recState.active) { stopRec(); return; }
+    if (part.choices && sp.topic == null) { alert("اختر موضوعًا أولًا."); return; }
+    if (sp.attempts >= maxAtt) return;
+    if (part.prepSeconds && !sp.prepped) {
+      let t = part.prepSeconds; btn.disabled = true;
+      const iv = setInterval(() => { t--; timer.textContent = "تفكير: " + ar(t); if (t <= 0) { clearInterval(iv); sp.prepped = true; S.speaking[part.id] = sp; save(); btn.disabled = false; timer.textContent = "٠:٠٠"; status.textContent = "انتهى وقت التفكير. اضغط «سجّل» وابدأ الكلام."; } }, 1000);
+      status.textContent = "فكّر في الموضوع دقيقة واحدة…"; return;
+    }
+    await startRec(part, sp, { btn, timer, status, finalSpan, partialSpan, showStatus });
+  });
+  showStatus();
+  box.append(el("div", { class: "rec" }, btn, timer, status), tr);
+  if (!SR) box.append(el("p", { class: "status", text: "ملاحظة: جهازك لا يكتب الكلام تلقائيًا، لكن صوتك سيُسجَّل ويُصحَّح." }));
+  return box;
+}
+
+async function startRec(part, sp, ui) {
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { alert("لم نستطع الوصول إلى الميكروفون. اسمح للمتصفّح باستعمال الميكروفون ثم حاول مرّة أخرى."); return; }
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : {});
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  let text = ""; ui.finalSpan.textContent = ""; ui.partialSpan.textContent = "";
+  let recog = null;
+  if (SR) {
+    try {
+      recog = new SR(); recog.lang = "ar-SA"; recog.continuous = true; recog.interimResults = true;
+      recog.onresult = ev => { let interim = ""; for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) text += r[0].transcript + " "; else interim += r[0].transcript; } ui.finalSpan.textContent = text; ui.partialSpan.textContent = interim; };
+      recog.onend = () => { if (recState.active && recState.recog === recog) { try { recog.start(); } catch (e) {} } };
+      recog.onerror = () => {};
+      recog.start();
+    } catch (e) { recog = null; }
+  }
+  const t0 = Date.now();
+  Object.assign(recState, { active: true, rec, recog, stream, iv: null });
+  ui.btn.textContent = "■ أوقف"; ui.btn.classList.add("on"); ui.status.textContent = "يسجّل الآن… تكلّم بوضوح"; ui.status.className = "status";
+  recState.iv = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    ui.timer.textContent = ar(Math.floor(s / 60)) + ":" + ar(String(s % 60).padStart(2, "0"));
+    if (s >= part.maxSeconds) stopRec();
+  }, 500);
+  rec.onstop = async () => {
+    const seconds = Math.round((Date.now() - t0) / 1000);
+    stream.getTracks().forEach(t => t.stop());
+    ui.btn.textContent = "● سجّل"; ui.btn.classList.remove("on");
+    const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+    sp.attempts += 1; sp.seconds = seconds; sp.transcript = (text + " " + ui.partialSpan.textContent).trim(); sp.fileUrl = null;
+    S.speaking[part.id] = sp; save(); ui.showStatus();
+    ui.status.textContent = "يُرفع التسجيل…";
+    try {
+      const b64 = await blobToB64(blob);
+      const res = await post({ action: "upload", sid: S.sid, name: S.student.name, task: part.id, attempt: sp.attempts, mime: blob.type, data: b64 });
+      if (!res.ok) throw new Error(res.error || "upload");
+      sp.fileUrl = res.url; sp.fileId = res.id; S.speaking[part.id] = sp; save();
+    } catch (e) {
+      ui.status.textContent = "تعذّر رفع التسجيل. تأكّد من الإنترنت.";
+      ui.status.className = "status bad";
+      pendingBlobs[part.id] = blob;
+      return;
+    }
+    ui.showStatus();
+  };
+  rec.start(1000);
+}
+const pendingBlobs = {};
+function stopRec() {
+  if (!recState.active) return;
+  recState.active = false; clearInterval(recState.iv);
+  try { recState.recog && recState.recog.stop(); } catch (e) {}
+  try { recState.rec.state !== "inactive" && recState.rec.stop(); } catch (e) {}
+}
+function blobToB64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); }); }
+
+async function post(obj) {
+  const url = (location.hostname === "localhost" && localStorage.getItem("huna_test_url")) || SCRIPT_URL;
+  if (!/^https:\/\//.test(url) && location.hostname !== "localhost") throw new Error("no-url");
+  const r = await fetch(url, { method: "POST", body: JSON.stringify(obj) });
+  return r.json();
+}
+
+// ===== المراجعة والإرسال =====
+function countAnswered(sec) {
+  let n = 0, t = 0;
+  for (const p of sec.parts) {
+    if (p.items) for (const it of p.items) { t++; if (S.answers[it.id] !== undefined) n++; }
+    if (sec.id === "writing") { t++; if (words((S.writing[p.id] || {}).text || "") >= 10) n++; }
+    if (sec.id === "speaking") { t++; if ((S.speaking[p.id] || {}).fileUrl) n++; }
+  }
+  return [n, t];
+}
+function renderReview() {
+  const c = el("div", { class: "card" }, el("h2", { class: "kufi", text: "راجع قبل الإرسال", style: "color:#0B3350;margin-top:0" }));
+  for (const sec of E.sections) {
+    const [n, t] = countAnswered(sec);
+    c.append(el("p", {}, el("b", { text: sec.name + ": " }), "أجبتَ عن " + ar(n) + " من " + ar(t), n < t ? el("span", { class: "status bad", text: "  (ناقص)" }) : null));
+  }
+  const missingAudio = Object.keys(pendingBlobs);
+  if (missingAudio.length) c.append(el("p", { class: "warn", text: "بعض التسجيلات لم تُرفع. اضغط «إرسال» وسنحاول رفعها مرّة أخرى." }));
+  const st = el("p", { class: "status" });
+  const btn = el("button", { class: "btn", text: "إرسال الاختبار" });
+  btn.addEventListener("click", async () => {
+    if (!confirm("هل أنت متأكّد؟ بعد الإرسال لا يمكنك التعديل.")) return;
+    btn.disabled = true; st.textContent = "يُرسَل…";
+    try {
+      for (const task of Object.keys(pendingBlobs)) {
+        const sp = S.speaking[task]; const blob = pendingBlobs[task];
+        const r = await post({ action: "upload", sid: S.sid, name: S.student.name, task, attempt: sp.attempts, mime: blob.type, data: await blobToB64(blob) });
+        if (r.ok) { sp.fileUrl = r.url; sp.fileId = r.id; delete pendingBlobs[task]; save(); }
+      }
+      const res = await post({ action: "submit", sid: S.sid, student: S.student, startedAt: S.startedAt, finishedAt: new Date().toISOString(), answers: S.answers, plays: S.plays, writing: S.writing, speaking: S.speaking, ua: navigator.userAgent });
+      if (!res.ok) throw new Error(res.error || "submit");
+      S.submitted = true; S.result = res; save(); render();
+    } catch (e) {
+      btn.disabled = false;
+      st.textContent = "تعذّر الإرسال. تأكّد من الإنترنت وحاول مرّة أخرى. إن استمرّت المشكلة فنزّل ملف إجاباتك وأرسله إلى معلّمك.";
+      st.className = "status bad";
+      dl.classList.remove("hidden");
+    }
+  });
+  const dl = el("button", { class: "btn2 hidden", text: "تنزيل ملف إجاباتي", onclick: () => {
+    const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" })), download: "اجابات-" + (S.student.name || "طالب") + ".json" }); a.click();
+  } });
+  c.append(el("div", { style: "display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" }, btn, dl), st);
+  app.append(c);
+}
+
+function renderDone(res) {
+  document.getElementById("nav").classList.add("hidden");
+  document.getElementById("bar").style.width = "100%";
+  const sc = (res && res.scores) || {};
+  const c = el("div", { class: "card" },
+    el("h2", { class: "kufi", text: "تمّ إرسال اختبارك بنجاح ✓", style: "color:#1F7A55;margin-top:0" }),
+    el("p", { text: "بارك الله فيك يا " + (S.student.name || "") + ". هذه درجاتك في الأسئلة التي تُصحَّح فورًا:" }),
+    el("div", { class: "score-grid" },
+      el("div", {}, el("b", { text: ar(sc.listening ?? "–") + "/٢٠" }), "الاستماع"),
+      el("div", {}, el("b", { text: ar(sc.reading ?? "–") + "/٢٠" }), "القراءة"),
+      el("div", {}, el("b", { text: ar(sc.grammar ?? "–") + "/٢٠" }), "القواعد والتراكيب")),
+    el("p", { text: "سيصحّح معلّمك الكتابة والمحادثة، ثم يصلك تقريرك الكامل وشهادتك إن شاء الله." }));
+  app.append(c);
+}
+
+document.getElementById("next").addEventListener("click", () => { if (S.page < PAGES.length - 1) { S.page++; save(); render(); } });
+document.getElementById("prev").addEventListener("click", () => { if (S.page > 1) { S.page--; save(); render(); } });
+render();
+</script>
+</body>
+</html>
